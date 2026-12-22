@@ -94,7 +94,7 @@
   nav a{white-space:nowrap}
   nav a{color:var(--ink-2);text-decoration:none}
   nav a:hover{color:var(--ink)}
-  /* one word per section (October 2026), and the two-part switch before them (December 2026): below 980px the menu carries them */
+  /* one word per section (October 2026), below 980px the menu carries them */
   @media (max-width:979px){nav{display:none}}
   .bar-end{display:flex;align-items:center;gap:11px;flex:none}
   .lang{display:flex;border:1px solid var(--edge);border-radius:7px;overflow:hidden;
@@ -264,6 +264,9 @@
   .offer.span{grid-column:1/-1}
   .offer.span .r{display:flex;flex-direction:column}
   @media (min-width:820px){.offer.span{display:grid;grid-template-columns:1.2fr 1fr;column-gap:36px;align-items:stretch}.offer.span .l p:last-child{margin-bottom:0}}
+  /* the wide card that starts the offers: the call stands under the words, on the left, so no half stays empty;
+     on a phone it keeps its place after the price */
+  @media (min-width:820px){.offer.lead.span{grid-template-rows:auto 1fr}.offer.lead.span .r{grid-column:2;grid-row:1/3}.offer.lead.span .c{grid-column:1;grid-row:2;align-self:end}.offer.lead.span .price{min-height:0;margin-bottom:0}}
   .offer.lead{border-color:var(--line-amber);background:var(--card-lead);box-shadow:var(--shadow-lift)}
   .offer .tag{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-xs);letter-spacing:.12em;
     text-transform:uppercase;color:var(--ink-2);margin:0 0 12px}
@@ -675,13 +678,18 @@ html[data-track="code"] [data-go="code"] .here,html[data-track="nocode"] [data-g
 /* the menu's switch: the language switch's own form */
 .pick{display:flex;border:1px solid var(--line-strong);border-radius:7px;overflow:hidden;flex:none}
 nav:not(.menu){align-items:center}
-nav .pick a,nav:not(.menu) .pick a{padding:0 12px;min-height:30px;color:var(--ink-2)}
-nav .pick a+a{border-left:1px solid var(--line-strong)}
-nav .pick a:hover{color:var(--ink);background:var(--strip)}
-nav .pick a:focus-visible{outline-offset:-2px}
-html[data-track="code"] nav .pick [data-pick="code"],html[data-track="nocode"] nav .pick [data-pick="nocode"]{color:var(--ink);background:var(--strip)}
-nav.menu .pick{margin:12px 0}
-nav.menu .pick a{flex:1;min-height:44px;justify-content:center;border-bottom:0}
+.pick{font-family:"IBM Plex Mono",monospace;font-size:var(--fs-xs)}
+.pick a{display:flex;align-items:center;white-space:nowrap;text-decoration:none;padding:0 12px;min-height:30px;color:var(--ink-2)}
+.pick a+a{border-left:1px solid var(--line-strong)}
+.pick a:hover{color:var(--ink);background:var(--strip)}
+.pick a:focus-visible{outline-offset:-2px}
+html[data-track="code"] .pick [data-pick="code"],html[data-track="nocode"] .pick [data-pick="nocode"]{color:var(--ink);background:var(--strip)}
+/* the switch keeps one place at every width, just before the languages. On a phone the logo stands without its
+   word; under 360px the languages go to the menu */
+@media (max-width:640px){.bar{gap:10px}.bar-end{gap:8px}.pick a{min-height:44px;padding:0 11px}}
+@media (max-width:479px){.bar .brand b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+nav.menu .lang{display:none}
+@media (max-width:359px){.bar-end .lang{display:none}nav.menu .lang{display:flex;margin:12px 0}nav.menu .lang a{flex:1;justify-content:center;border-bottom:0}}
 /* the first screen's call is the choice: the fifth piece's button steps back until a version is open */
 html:not([data-track]) .fig-you .btn.primary{background:none;color:var(--ink);border-color:var(--line-strong)}
 html:not([data-track]) .fig-you .btn.primary:hover{background:var(--node);border-color:#4E5F80}
@@ -748,10 +756,6 @@ html[data-track] .entry.again,html:not([data-js]) .entry.again{display:none}
       <b>Guild<span>work</span></b>
     </a>
     <nav>
-      <div class="pick" role="group" aria-label="Your page">
-        <a href="#code" data-pick="code">Code</a>
-        <a href="#no-code" data-pick="nocode">Office</a>
-      </div>
       <a href="#problem" data-track="code">Problem</a>
       <a href="#model" data-track="code">Model</a>
       <a href="#numbers" data-track="code">Numbers</a>
@@ -764,6 +768,10 @@ html[data-track] .entry.again,html:not([data-js]) .entry.again{display:none}
       <a href="#offres" data-track="nocode">Offers</a>
     </nav>
     <div class="bar-end">
+      <div class="pick" role="group" aria-label="Your page">
+        <a href="#code" data-pick="code">Code</a>
+        <a href="#no-code" data-pick="nocode">Office</a>
+      </div>
       <div class="lang">
         <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
         <a href="fr/" hreflang="fr" lang="fr">FR</a>
@@ -774,9 +782,9 @@ html[data-track] .entry.again,html:not([data-js]) .entry.again{display:none}
   </div>
 
   <nav class="menu" id="menu" hidden>
-    <div class="pick" role="group" aria-label="Your page">
-      <a href="#code" data-pick="code">Code</a>
-      <a href="#no-code" data-pick="nocode">Office</a>
+    <div class="lang">
+      <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+      <a href="fr/" hreflang="fr" lang="fr">FR</a>
     </div>
     <a href="#problem" data-track="code"><svg class="i" aria-hidden="true"><use href="#i-warn"/></svg>Problem</a>
     <a href="#model" data-track="code"><svg class="i" aria-hidden="true"><use href="#i-flow"/></svg>Model</a>
@@ -1364,6 +1372,8 @@ Mission #118: #118 Dashboard tiles keep their last reading while the device brid
           <li>the price of the installation, <em>line by line</em></li>
         </ul>
         <p class="price">€190 excl. VAT · fixed price<small>Deducted from the scoping day if you sign it within 30 days. Refunded if the document holds nothing you can use.</small></p>
+      </div>
+      <div class="c">
         <a class="go" href="https://cal.com/simon-pacifae-dupont/30min?notes=One-hour%20diagnostic">Book the free 30-min call<span>→</span></a>
         <p class="after">Then the one-hour diagnostic: €190 excl. VAT, refunded if nothing in it is usable.</p>
       </div>
