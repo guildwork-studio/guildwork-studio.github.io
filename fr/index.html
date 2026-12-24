@@ -171,7 +171,11 @@
   /* the board */
   .board-frame{margin-top:var(--gap-object);border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:var(--surface);
     box-shadow:var(--shadow-lift)}
-  .board-frame img{display:block;width:100%}
+  .board-frame img{display:block;width:100%;height:auto}
+  .caption+.record-lines{display:none;list-style:none;margin:var(--gap-caption) 0 0;padding:0;border-bottom:1px solid var(--line)}
+  .record-lines li{padding:10px 0;border-top:1px solid var(--line);font-size:var(--fs-md);color:var(--ink-2)}
+  .record-lines b{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 40;font-weight:600;font-size:var(--fs-lg);color:var(--ink)}
+  @media (max-width:820px){.caption+.record-lines{display:block}}
   /* the trajectory */
   .tl-wrap{margin-top:var(--gap-object);border:1px solid var(--line-strong);border-radius:10px;background:var(--card);box-shadow:var(--shadow);padding:18px 18px 12px;position:relative}
   .tl-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin:0 0 6px}
@@ -1135,11 +1139,27 @@ Mission #118: #118 Dashboard tiles keep their last reading while the device brid
     <p>Mesuré le 20&nbsp;octobre 2026, sur des jours complets seulement. Le dépôt du produit, puis, depuis le 23&nbsp;septembre, le studio où l'on mène le travail et la forge qui construit les outils, tous trois sous les mêmes contrats.</p>
     <div class="figs">
       <div class="fig"><b>51</b><span>merges par jour sur les trois dépôts, les sept jours jusqu’au 19&nbsp;octobre</span></div>
-      <div class="fig"><b>82</b><span>merges le jour le plus chargé à ce jour, le 19&nbsp;octobre</span></div>
+      <div class="fig"><b>82</b><span>merges le jour le plus chargé jusque-là, le 19&nbsp;octobre</span></div>
       <div class="fig"><b>1&#8239;368</b><span>merges depuis le 1er&nbsp;août, les trois dépôts ensemble</span></div>
       <div class="fig"><b>2</b><span>dépôts ajoutés sous le même pack le 23&nbsp;septembre, une seule livraison fermée sans merge dans chacun</span></div>
     </div>
   </div>
+  <div class="board-frame">
+    <a href="https://claude.ai/artifact/A8F2eoaUr3EEY855KHnTRP" data-action="Comment c'est compté ↗">
+      <picture>
+        <source media="(max-width:820px)" type="image/webp" srcset="../brand/record-day-tall.fr.webp" width="1080" height="1350">
+        <source media="(max-width:820px)" srcset="../brand/record-day-tall.fr.png" width="1080" height="1350">
+        <source type="image/webp" srcset="../brand/record-day.fr.webp">
+        <img src="../brand/record-day.fr.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Une journée record chez Guildwork, du 23 décembre à 5 h au 24 décembre 2026 à 5 h : 365 lots fusionnés en 24 heures, 4 fois l'ancien record de 92. 85 agents en même temps, 50 en moyenne, 1 667 lancés en tout. 42 lots dans l'heure la plus chargée, 804 heures de travail cumulées par les agents, 6,7 milliards de tokens lus et écrits, 109 747 tests joués, 11 décisions humaines, 421 pull requests ouvertes. En dessous, un carré par lot, heure par heure : ils passent à l'orange à 17 h 23, quand l'ancien record tombe.">
+      </picture>
+    </a>
+  </div>
+  <p class="caption">23-24&nbsp;décembre 2026 : 365&nbsp;changements faits par nos agents IA sur nos outils, un carré chacun.</p>
+  <ul class="record-lines">
+    <li><b>365</b> lots fusionnés en 24&nbsp;heures</li>
+    <li><b>4&nbsp;fois</b> l'ancien record</li>
+    <li><b>85</b> agents en même temps</li>
+  </ul>
 </section>
 
 <hr class="rule">
