@@ -171,7 +171,11 @@
   /* the board */
   .board-frame{margin-top:var(--gap-object);border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:var(--surface);
     box-shadow:var(--shadow-lift)}
-  .board-frame img{display:block;width:100%}
+  .board-frame img{display:block;width:100%;height:auto}
+  .caption+.record-lines{display:none;list-style:none;margin:var(--gap-caption) 0 0;padding:0;border-bottom:1px solid var(--line)}
+  .record-lines li{padding:10px 0;border-top:1px solid var(--line);font-size:var(--fs-md);color:var(--ink-2)}
+  .record-lines b{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 36,"SOFT" 40;font-weight:600;font-size:var(--fs-lg);color:var(--ink)}
+  @media (max-width:820px){.caption+.record-lines{display:block}}
   /* the trajectory */
   .tl-wrap{margin-top:var(--gap-object);border:1px solid var(--line-strong);border-radius:10px;background:var(--card);box-shadow:var(--shadow);padding:18px 18px 12px;position:relative}
   .tl-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin:0 0 6px}
@@ -1129,11 +1133,27 @@ Mission #118: #118 Dashboard tiles keep their last reading while the device brid
     <p>Measured on 20&nbsp;October 2026, over complete days only. The product repository, then from 23&nbsp;September the studio where the work is run and the forge that builds the tools, all three under the same contracts.</p>
     <div class="figs">
       <div class="fig"><b>51</b><span>pull requests merged a day across the three repositories, in the seven days to 19&nbsp;October</span></div>
-      <div class="fig"><b>82</b><span>merged on the busiest day so far, 19&nbsp;October</span></div>
+      <div class="fig"><b>82</b><span>merged on the busiest day until then, 19&nbsp;October</span></div>
       <div class="fig"><b>1&#8239;368</b><span>pull requests merged since 1&nbsp;August, the three repositories together</span></div>
       <div class="fig"><b>2</b><span>repositories added under the same kit on 23&nbsp;September, one delivery closed unmerged in each</span></div>
     </div>
   </div>
+  <div class="board-frame">
+    <a href="https://claude.ai/artifact/A8F2eoaUr3EEY855KHnTRP" data-action="How it was counted ↗">
+      <picture>
+        <source media="(max-width:820px)" type="image/webp" srcset="brand/record-day-tall.webp" width="1080" height="1350">
+        <source media="(max-width:820px)" srcset="brand/record-day-tall.png" width="1080" height="1350">
+        <source type="image/webp" srcset="brand/record-day.webp">
+        <img src="brand/record-day.png" width="1920" height="1080" loading="lazy" decoding="async" alt="A record day at Guildwork, from 5 AM on 23 December to 5 AM on 24 December 2026: 365 changes merged in 24 hours, 4 times the old record of 92. 85 agents at the same time, 50 on average, 1,667 launched in all. 42 changes in the busiest hour, 804 hours of work with all agents added together, 6.7 billion tokens read and written, 109,747 tests run, 11 human decisions, 421 pull requests opened. Below, one square per change, hour by hour: they turn orange at 5:23 PM, when the old record falls.">
+      </picture>
+    </a>
+  </div>
+  <p class="caption">23 to 24&nbsp;December 2026: 365&nbsp;changes our AI agents made to our own tools, one square each.</p>
+  <ul class="record-lines">
+    <li><b>365</b> changes merged in 24&nbsp;hours</li>
+    <li><b>4&nbsp;times</b> the old record</li>
+    <li><b>85</b> agents at the same time</li>
+  </ul>
 </section>
 
 <hr class="rule">
